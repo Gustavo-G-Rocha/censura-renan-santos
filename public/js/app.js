@@ -148,7 +148,9 @@ form?.addEventListener('submit', async (evento) => {
     telefone: form.telefone.value,
     empresa: form.empresa.value,
     aceite_lgpd: form.aceite_lgpd.checked,
-    aceite_contato: form.aceite_contato.checked
+    // Caixa única: o mesmo aceite cobre o registro e o contato por WhatsApp,
+    // e o rótulo do formulário diz as duas finalidades.
+    aceite_contato: form.aceite_lgpd.checked
   };
 
   const errosLocais = validarLocal(corpo);

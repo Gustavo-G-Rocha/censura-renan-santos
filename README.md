@@ -78,8 +78,14 @@ protege se alguém questionar o conteúdo.
 
 ## Decisões de privacidade já embutidas
 
-- **Consentimento separado**: assinar é uma coisa, receber WhatsApp é outra
-  caixinha. Sem isso, disparo em massa para a lista vira problema.
+- **Consentimento único** (decisão do responsável pela campanha): uma caixa só
+  cobre o registro da assinatura e o contato por WhatsApp, e o rótulo informa as
+  duas finalidades. Vale saber o que se troca aqui: a LGPD (art. 8º, §4º) manda
+  o consentimento ser vinculado a finalidades determinadas e anula autorização
+  genérica, e condicionar a assinatura ao aceite de mensagens enfraquece
+  justamente a base legal do envio. Voltar a separar é trocar uma caixa por duas
+  em `views/index.ejs` e restaurar `form.aceite_contato.checked` em
+  `public/js/app.js`.
 - **Prova de consentimento**: IP, user-agent, data/hora e a versão da política
   aceita ficam gravados junto da assinatura.
 - **Telefone nunca aparece em público**. A lista mostra só primeiro nome,
