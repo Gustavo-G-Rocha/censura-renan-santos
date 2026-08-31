@@ -26,7 +26,7 @@ public/img/censurado.jpg   imagem da capa
 O repositório já vem com a configuração pronta:
 
 ```
-railway.json    builder Nixpacks, migração automática, healthcheck em /healthz
+railway.json    builder Nixpacks, start `npm start`, healthcheck em /healthz
 nixpacks.toml   Node 22 e `npm ci --omit=dev`
 .nvmrc          versão do Node para rodar local
 package-lock.json  build reprodutível (o `npm ci` depende dele)
@@ -41,17 +41,25 @@ package-lock.json  build reprodutível (o `npm ci` depende dele)
    `RESPONSAVEL`, `RESPONSAVEL_DOC` e `DPO_EMAIL`. `PORT` o Railway injeta sozinho.
 4. **Settings → Networking → Generate Domain** para expor o site.
 
-A migração roda sozinha: o `preDeployCommand` do `railway.json` executa
-`npm run db:migrate` antes de cada deploy subir. O `db/schema.sql` é todo
-`CREATE ... IF NOT EXISTS`, então rodar de novo não apaga nem duplica nada — e
-se a migração falhar, o deploy é abortado e a versão anterior continua no ar.
+Não existe passo de migração manual: o próprio `server.js` aplica o
+`db/schema.sql` no boot, antes de aceitar tráfego (`db/ensure-schema.js`). O
+schema é todo `CREATE ... IF NOT EXISTS`, então rodar a cada start não apaga nem
+duplica nada. Se o banco ainda não estiver de pé, ele tenta 5 vezes com espera
+crescente (~20s no total) e, se mesmo assim falhar, sobe e registra o erro no log
+em vez de entrar em crash-loop.
 
 O deploy só é marcado como saudável depois que `/healthz` responde, então uma
-subida quebrada também não derruba o que já está publicado.
+subida quebrada não derruba a versão que já está no ar.
 
-> Se preferir rodar à mão em vez do automático: `railway run npm run db:migrate`
-> pelo CLI, ou cole o conteúdo de `db/schema.sql` na aba **Data** do PostgreSQL
-> no painel do Railway.
+`npm run db:migrate` continua existindo para rodar o schema à mão
+(`railway run npm run db:migrate`), mas virou opcional.
+
+### SSL
+
+`db/ensure-schema.js` decide sozinho: desliga o SSL para `localhost` e para os
+hosts `*.railway.internal` (a rede privada do Railway não usa SSL, e ela não
+gasta egresso), e liga para a URL pública. `PGSSL=true|false` força o que você
+quiser.
 
 Local: `cp .env.example .env`, exporte as variáveis e `npm run dev`.
 

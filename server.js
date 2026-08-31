@@ -10,6 +10,8 @@ import fastifyView from '@fastify/view';
 import ejs from 'ejs';
 import pg from 'pg';
 
+import { garantirSchema, sslPara } from './db/ensure-schema.js';
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PORT = Number(process.env.PORT || 3000);
@@ -29,7 +31,7 @@ const SITE = {
 
 const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.PGSSL === 'false' ? false : { rejectUnauthorized: false },
+  ssl: sslPara(process.env.DATABASE_URL),
   max: 10
 });
 
@@ -233,6 +235,14 @@ app.post('/api/solicitacoes', {
 });
 
 app.get('/healthz', async () => ({ ok: true }));
+
+// Garante as tabelas antes de aceitar tráfego. Sem isso, um banco recém-criado
+// deixa o app subir "saudável" e devolver 500 na primeira visita.
+try {
+  await garantirSchema(pool, { log: app.log });
+} catch (err) {
+  app.log.error({ err }, 'Falha ao aplicar o schema. O app sobe, mas as páginas que leem o banco vão falhar.');
+}
 
 app.listen({ port: PORT, host: '0.0.0.0' }).catch((err) => {
   app.log.error(err);

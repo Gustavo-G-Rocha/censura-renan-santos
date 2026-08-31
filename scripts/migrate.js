@@ -1,19 +1,13 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { garantirSchema, sslPara } from '../db/ensure-schema.js';
 
-const client = new pg.Client({
+const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.PGSSL === 'false' ? false : { rejectUnauthorized: false }
+  ssl: sslPara(process.env.DATABASE_URL)
 });
 
-const sql = await fs.readFile(path.join(__dirname, '..', 'db', 'schema.sql'), 'utf8');
-
-await client.connect();
-await client.query(sql);
-await client.end();
+await garantirSchema(pool);
+await pool.end();
 
 console.log('Schema aplicado com sucesso.');
