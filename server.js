@@ -11,23 +11,12 @@ import ejs from 'ejs';
 import pg from 'pg';
 
 import { garantirSchema, sslPara } from './db/ensure-schema.js';
+import { SITE, META, POLITICA_VERSAO } from './site-config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PORT = Number(process.env.PORT || 3000);
-const META = Number(process.env.META_ASSINATURAS || 50000);
 const PEPPER = process.env.HASH_PEPPER || 'troque-este-valor-em-producao';
-const POLITICA_VERSAO = '2026-08-31';
-
-const SITE = {
-  titulo: 'Assine contra a censura',
-  dominio: process.env.SITE_URL || 'https://exemplo.com.br',
-  responsavel: process.env.RESPONSAVEL || 'Comitê Liberdade de Expressão',
-  cnpj: process.env.RESPONSAVEL_DOC || '00.000.000/0001-00',
-  encarregado: process.env.DPO_EMAIL || 'privacidade@exemplo.com.br',
-  meta: META,
-  politicaVersao: POLITICA_VERSAO
-};
 
 const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,

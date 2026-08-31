@@ -7,14 +7,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uma tarja não é resposta — abaixo-assinado pela liberdade de expressão</title>
+<title>Contra a Censura — abaixo-assinado pela liberdade de expressão</title>
 <meta name="description" content="Abaixo-assinado em defesa da liberdade de expressão de Renan Santos e contra restrições impostas ao debate público sem transparência e sem direito de defesa.">
-<meta property="og:title" content="Uma tarja não é resposta">
+<meta property="og:title" content="Contra a Censura">
 <meta property="og:description" content="Assine o abaixo-assinado em defesa da liberdade de expressão.">
 <meta property="og:image" content="<%= site.dominio %>/img/censurado.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -38,7 +41,7 @@
   <section class="capa">
     <img class="capa__retrato" src="/img/censurado.jpg" alt="" aria-hidden="true">
     <div class="envelope capa__conteudo">
-      <h1>Uma tarja <mark>não é</mark> resposta</h1>
+      <h1>Contra a <mark>Censura</mark></h1>
 
       <p class="capa__linha-fina">
         Assine em defesa da liberdade de expressão de Renan Santos e contra
@@ -177,10 +180,9 @@
             <label class="consentimento" for="aceite_lgpd">
               <input id="aceite_lgpd" name="aceite_lgpd" type="checkbox" required>
               <span>
-                Autorizo o uso do meu nome, cidade, estado e telefone para
-                registrar esta assinatura e encaminhá-la às autoridades
-                competentes, conforme a
-                <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.
+                Autorizo o uso dos meus dados para registrar esta assinatura e
+                encaminhá-la às autoridades competentes.
+                <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a>
               </span>
             </label>
             <span class="erro" data-erro-de="aceite_lgpd"></span>
@@ -188,7 +190,7 @@
 
           <label class="consentimento" for="aceite_contato">
             <input id="aceite_contato" name="aceite_contato" type="checkbox">
-            <span>Quero receber notícias sobre o resultado deste abaixo-assinado por WhatsApp. (opcional)</span>
+            <span>Quero receber notícias sobre o resultado por WhatsApp. (opcional)</span>
           </label>
 
           <button class="enviar" type="submit">Assinar o abaixo-assinado</button>
@@ -227,16 +229,17 @@
 <footer class="rodape">
   <div class="envelope">
     <ul>
-      <li><a href="/privacidade">Política de privacidade e LGPD</a></li>
+      <li><a href="/privacidade">Privacidade</a></li>
       <li><a href="mailto:<%= site.encarregado %>">Excluir meus dados</a></li>
       <li><a href="#assinar">Assinar</a></li>
     </ul>
-    <p>
-      Responsável pelo tratamento dos dados: <%= site.responsavel %> — <%= site.cnpj %>.
-      Encarregado (DPO): <%= site.encarregado %>.
+    <p class="rodape__legal">
+      <%= site.responsavel %> — CNPJ <%= site.cnpj %>.
+      <% if (site.tse) { %><a href="<%= site.tse %>" target="_blank" rel="noopener">Candidatura no TSE</a>.<% } %>
+      Contato: <a href="mailto:<%= site.encarregado %>"><%= site.encarregado %></a>.
     </p>
-    <p>
-      Esta é uma manifestação de cidadãos. Não representa nem é patrocinada por
+    <p class="rodape__legal">
+      Iniciativa da campanha acima. Não representa nem é patrocinada por
       nenhuma plataforma, órgão público ou tribunal.
     </p>
   </div>

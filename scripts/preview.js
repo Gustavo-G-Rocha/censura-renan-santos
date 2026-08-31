@@ -4,16 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ejs from 'ejs';
 
-const raiz = path.dirname(fileURLToPath(import.meta.url)) + '/..';
+import { SITE as site } from '../site-config.js';
 
-const site = {
-  dominio: 'https://exemplo.com.br',
-  responsavel: 'Comitê Liberdade de Expressão',
-  cnpj: '00.000.000/0001-00',
-  encarregado: 'privacidade@exemplo.com.br',
-  meta: 50000,
-  politicaVersao: '2026-08-31'
-};
+const raiz = path.dirname(fileURLToPath(import.meta.url)) + '/..';
 
 const ufs = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 

@@ -359,8 +359,9 @@ a:hover { color: var(--vermelho); }
   grid-template-columns: 1.35rem 1fr;
   gap: .7rem;
   align-items: start;
-  font-size: .875rem;
-  line-height: 1.5;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--cinza);
   cursor: pointer;
 }
 
@@ -449,6 +450,7 @@ a:hover { color: var(--vermelho); }
 }
 .rodape ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0 0 1rem; padding: 0; }
 .rodape p { margin: 0 0 .5rem; max-width: 60ch; }
+.rodape__legal { font-size: .8125rem; opacity: .7; }
 
 /* --------------------------------------------------------------------------
    Página de política de privacidade
