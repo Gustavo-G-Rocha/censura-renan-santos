@@ -121,16 +121,20 @@ a:hover { color: var(--vermelho); }
 
 .capa__retrato {
   position: absolute;
-  right: -6%;
+  right: -2%;
   top: 0;
   height: 100%;
-  width: 52%;
+  width: 62%;
   object-fit: cover;
-  object-position: 30% 20%;
-  filter: grayscale(1) contrast(1.15);
-  mask-image: linear-gradient(to right, transparent, #000 45%);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
-  opacity: .85;
+  object-position: 32% 18%;
+  /* Sem grayscale: a foto já é P&B, e dessaturar apagava justamente o
+     vermelho da tarja "CENSURADO" — que é o ponto da imagem. */
+  filter: contrast(1.12);
+  /* A máscara abre depois, para o rosto chegar mais perto do texto sem
+     comer a legibilidade da coluna da esquerda. */
+  mask-image: linear-gradient(to right, transparent, #000 34%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -140,7 +144,10 @@ a:hover { color: var(--vermelho); }
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(2.75rem, 9.5vw, 5.75rem);
-  line-height: .93;
+  /* A tarja do <mark> é pintada na caixa da fonte inteira, mais alta que a
+     linha. Com line-height apertado ela subia por cima da linha anterior e
+     cortava "CONTRA A". 1.12 dá folga suficiente para a tarja caber. */
+  line-height: 1.12;
   letter-spacing: -.005em;
   margin: 0 0 1.25rem;
   max-width: 14ch;
@@ -150,7 +157,7 @@ a:hover { color: var(--vermelho); }
 .capa h1 mark {
   background: var(--vermelho);
   color: #000;
-  padding: 0 .12em .04em;
+  padding: 0 .12em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -452,6 +459,15 @@ a:hover { color: var(--vermelho); }
 .rodape p { margin: 0 0 .5rem; max-width: 60ch; }
 .rodape__legal { font-size: .8125rem; opacity: .7; }
 
+.manifesto--resumo .abertura { margin-bottom: 1.25rem; }
+.leia-integra {
+  font-weight: 600;
+  color: var(--vermelho-fundo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+.documento__fecho { margin-top: 2.5rem; }
+
 /* --------------------------------------------------------------------------
    Página de política de privacidade
    -------------------------------------------------------------------------- */
@@ -494,7 +510,22 @@ a:hover { color: var(--vermelho); }
 /* -------------------------------------------------------------------------- */
 
 @media (max-width: 46rem) {
-  .capa__retrato { width: 78%; right: -18%; opacity: .38; }
+  /* No celular o retrato fica atrás do texto inteiro: sobe a presença dele,
+     mas com um véu escuro por baixo do conteúdo para o texto continuar legível. */
+  .capa { padding-top: 0; }
+  .capa__retrato {
+    position: relative;
+    width: 100%; right: auto;
+    height: 46vh; min-height: 15rem; max-height: 22rem;
+    display: block;
+    object-position: 50% 16%;
+    opacity: 1;
+    mask-image: linear-gradient(to bottom, #000 62%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  }
+  /* O retrato ganha faixa própria no topo em vez de ficar de fundo esmaecido:
+     aparece inteiro, e o texto abaixo fica sobre preto sólido. */
+  .capa__conteudo { margin-top: -3.5rem; }
   .topo__rotulo { display: none; }
 }
 

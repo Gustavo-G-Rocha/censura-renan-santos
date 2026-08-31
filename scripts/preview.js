@@ -25,9 +25,17 @@ await fs.mkdir(raiz + '/demo', { recursive: true });
 
 const index = await ejs.renderFile(raiz + '/views/index.ejs', { site, total: 21473, recentes, ufs, demo: true });
 const privacidade = await ejs.renderFile(raiz + '/views/privacidade.ejs', { site });
+const politica = await ejs.renderFile(raiz + '/views/politica.ejs', { site });
 
-await fs.writeFile(raiz + '/demo/index.html', index.replace('href="/privacidade"', 'href="privacidade.html"').replaceAll('href="/privacidade"', 'href="privacidade.html"'));
-await fs.writeFile(raiz + '/demo/privacidade.html', privacidade.replaceAll('href="/"', 'href="index.html"'));
+const paraDemo = (html) => html
+  .replaceAll('href="/privacidade"', 'href="privacidade.html"')
+  .replaceAll('href="/politica"', 'href="politica.html"')
+  .replaceAll('href="/#assinar"', 'href="index.html#assinar"')
+  .replaceAll('href="/"', 'href="index.html"');
+
+await fs.writeFile(raiz + '/demo/index.html', paraDemo(index));
+await fs.writeFile(raiz + '/demo/privacidade.html', paraDemo(privacidade));
+await fs.writeFile(raiz + '/demo/politica.html', paraDemo(politica));
 
 await fs.cp(raiz + '/public/css', raiz + '/demo/css', { recursive: true });
 await fs.cp(raiz + '/public/js', raiz + '/demo/js', { recursive: true });

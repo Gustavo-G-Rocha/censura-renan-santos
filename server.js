@@ -155,6 +155,8 @@ app.get('/', async (_req, reply) => {
   return reply.view('index.ejs', { site: SITE, total, recentes, ufs: UFS });
 });
 
+app.get('/politica', async (_req, reply) => reply.view('politica.ejs', { site: SITE }));
+
 app.get('/privacidade', async (_req, reply) => reply.view('privacidade.ejs', { site: SITE }));
 
 app.get('/api/contador', async () => {
