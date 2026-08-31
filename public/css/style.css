@@ -459,13 +459,6 @@ a:hover { color: var(--vermelho); }
 .rodape p { margin: 0 0 .5rem; max-width: 60ch; }
 .rodape__legal { font-size: .8125rem; opacity: .7; }
 
-.manifesto--resumo .abertura { margin-bottom: 1.25rem; }
-.leia-integra {
-  font-weight: 600;
-  color: var(--vermelho-fundo);
-  text-decoration-thickness: 2px;
-  text-underline-offset: .25em;
-}
 .documento__fecho { margin-top: 2.5rem; }
 
 /* --------------------------------------------------------------------------
