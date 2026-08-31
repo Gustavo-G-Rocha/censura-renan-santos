@@ -1,0 +1,247 @@
+<%
+  const pct = Math.min(100, (total / site.meta) * 100);
+  const fmt = (n) => n.toLocaleString('pt-BR');
+%>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma tarja não é resposta — abaixo-assinado pela liberdade de expressão</title>
+<meta name="description" content="Abaixo-assinado em defesa da liberdade de expressão de Renan Santos e contra restrições impostas ao debate público sem transparência e sem direito de defesa.">
+<meta property="og:title" content="Uma tarja não é resposta">
+<meta property="og:description" content="Assine o abaixo-assinado em defesa da liberdade de expressão.">
+<meta property="og:image" content="<%= site.dominio %>/img/censurado.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body style="--progresso: <%= pct.toFixed(2) %>%"<%- (typeof demo !== 'undefined' && demo) ? ' data-demo="1"' : '' %>>
+
+<a class="pular" href="#assinar">Ir direto para o formulário</a>
+
+<header class="topo">
+  <div class="envelope topo__linha">
+    <strong class="topo__contagem" id="contagem-topo"><%= fmt(total) %></strong>
+    <span class="topo__rotulo">assinaturas de <%= fmt(site.meta) %></span>
+    <a class="topo__cta" href="#assinar">Assinar</a>
+  </div>
+  <div class="topo__trilho"><span id="trilho-topo"></span></div>
+</header>
+
+<main id="conteudo">
+
+  <section class="capa">
+    <img class="capa__retrato" src="/img/censurado.jpg" alt="" aria-hidden="true">
+    <div class="envelope capa__conteudo">
+      <h1>Uma tarja <mark>não é</mark> resposta</h1>
+
+      <p class="capa__linha-fina">
+        Assine em defesa da liberdade de expressão de Renan Santos e contra
+        restrições ao debate público decididas sem transparência e sem direito
+        de defesa. Discordar é legítimo. Silenciar não é.
+      </p>
+
+      <div class="tarja" role="group" aria-labelledby="tarja-descricao">
+        <div class="tarja__camada" aria-hidden="true">
+          <span class="tarja__numero" data-contador><%= fmt(total) %></span>
+          <span class="tarja__meta">de <%= fmt(site.meta) %> assinaturas</span>
+        </div>
+        <div class="tarja__camada tarja__preenchida" aria-hidden="true">
+          <span class="tarja__numero" data-contador><%= fmt(total) %></span>
+          <span class="tarja__meta">de <%= fmt(site.meta) %> assinaturas</span>
+        </div>
+        <p id="tarja-descricao" class="so-leitor">
+          <%= fmt(total) %> pessoas já assinaram, de uma meta de <%= fmt(site.meta) %>.
+        </p>
+      </div>
+      <p>Atualizado em tempo real. Cada assinatura é única por telefone.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="envelope manifesto">
+      <h2>O que estamos assinando</h2>
+
+      <p class="abertura">
+        A Constituição brasileira não deixa margem para dúvida: é livre a
+        manifestação do pensamento e é vedada toda e qualquer censura de
+        natureza política ou ideológica (art. 5º, IV e IX, e art. 220).
+      </p>
+
+      <!-- ============================================================
+           TROQUE O PARÁGRAFO ABAIXO PELOS FATOS VERIFICADOS DO CASO:
+           datas, número do processo/decisão, órgão responsável, o que
+           exatamente foi removido ou restringido e desde quando.
+           Um abaixo-assinado com fatos checados e fonte citada é muito
+           mais difícil de ser desqualificado — e te protege juridicamente.
+           ============================================================ -->
+      <p>
+        <strong>[Descreva aqui o caso.]</strong> Explique em três ou quatro
+        frases o que aconteceu com Renan Santos, quando aconteceu, qual
+        decisão ou plataforma determinou a restrição e qual conteúdo foi
+        atingido. Cite a fonte pública da informação.
+      </p>
+
+      <p>
+        Este abaixo-assinado não pede que ninguém concorde com o que ele diz.
+        Pede que a resposta a uma opinião continue sendo outra opinião — e que
+        qualquer limite a uma voz passe por processo público, fundamentado e
+        sujeito a recurso. O que se decide hoje sobre uma pessoa vale amanhã
+        para qualquer uma.
+      </p>
+
+      <p>Por isso, os cidadãos abaixo-assinados requerem:</p>
+
+      <ul class="pedidos">
+        <li>
+          <strong>Transparência.</strong> Publicação integral das decisões e
+          dos fundamentos que determinaram a remoção de conteúdo ou a
+          restrição de canais, com indicação de cada item atingido.
+        </li>
+        <li>
+          <strong>Direito de defesa.</strong> Contraditório prévio e prazo
+          real de resposta antes de qualquer medida restritiva, salvo urgência
+          devidamente demonstrada.
+        </li>
+        <li>
+          <strong>Proporcionalidade.</strong> Restrição limitada ao
+          estritamente necessário, sem bloqueio genérico de perfis, páginas ou
+          acervos inteiros.
+        </li>
+        <li>
+          <strong>Restabelecimento.</strong> Retorno do conteúdo e dos canais
+          enquanto não houver decisão definitiva, transitada em julgado.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="assinar" id="assinar">
+    <div class="envelope">
+      <div>
+        <h2>Assine agora</h2>
+        <p class="assinar__apoio">
+          Leva menos de um minuto. Seu nome entra na lista pública apenas como
+          primeiro nome, inicial do sobrenome e cidade. Telefone é usado para
+          conferir que cada assinatura é de uma pessoa real — e nunca aparece
+          no site.
+        </p>
+        <p class="assinar__nota">
+          Você pode pedir a exclusão dos seus dados a qualquer momento, sem
+          precisar justificar, pelo e-mail <%= site.encarregado %>.
+        </p>
+      </div>
+
+      <div>
+        <form class="formulario" id="form-assinatura" novalidate>
+          <div id="aviso-geral" hidden class="aviso-erro" role="alert"></div>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" type="text" autocomplete="name"
+                   inputmode="text" placeholder="Como está no seu documento" required>
+          </div>
+
+          <div class="dupla">
+            <div class="campo">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2"
+                     placeholder="Curitiba" required>
+            </div>
+            <div class="campo">
+              <label for="uf">Estado</label>
+              <select id="uf" name="uf" autocomplete="address-level1" required>
+                <option value="">UF</option>
+                <% ufs.forEach((uf) => { %><option value="<%= uf %>"><%= uf %></option><% }) %>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Celular com DDD</label>
+            <input id="telefone" name="telefone" type="tel" autocomplete="tel"
+                   inputmode="numeric" placeholder="(41) 99999-9999" maxlength="16" required>
+          </div>
+
+          <div class="pote" aria-hidden="true">
+            <label for="empresa">Não preencha este campo</label>
+            <input id="empresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="campo">
+            <label class="consentimento" for="aceite_lgpd">
+              <input id="aceite_lgpd" name="aceite_lgpd" type="checkbox" required>
+              <span>
+                Autorizo o uso do meu nome, cidade, estado e telefone para
+                registrar esta assinatura e encaminhá-la às autoridades
+                competentes, conforme a
+                <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.
+              </span>
+            </label>
+            <span class="erro" data-erro-de="aceite_lgpd"></span>
+          </div>
+
+          <label class="consentimento" for="aceite_contato">
+            <input id="aceite_contato" name="aceite_contato" type="checkbox">
+            <span>Quero receber notícias sobre o resultado deste abaixo-assinado por WhatsApp. (opcional)</span>
+          </label>
+
+          <button class="enviar" type="submit">Assinar o abaixo-assinado</button>
+        </form>
+
+        <div class="recibo" id="recibo" hidden>
+          <h3 id="recibo-titulo">Assinatura registrada</h3>
+          <p id="recibo-texto"></p>
+          <p>Um abaixo-assinado só pesa pelo número. Chame mais gente:</p>
+          <div class="recibo__acoes">
+            <a id="compartilhar-whats" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+            <a class="secundario" id="copiar-link" href="#">Copiar o link</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao recentes">
+    <div class="envelope">
+      <h2>Quem acabou de assinar</h2>
+      <ul id="lista-recentes">
+        <% if (!recentes.length) { %>
+          <li class="vazio">Ninguém assinou ainda. A primeira assinatura pode ser a sua.</li>
+        <% } else { %>
+          <% recentes.forEach((a) => { %>
+            <li><span><%= a.nome %></span><span><%= a.local %></span></li>
+          <% }) %>
+        <% } %>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="envelope">
+    <ul>
+      <li><a href="/privacidade">Política de privacidade e LGPD</a></li>
+      <li><a href="mailto:<%= site.encarregado %>">Excluir meus dados</a></li>
+      <li><a href="#assinar">Assinar</a></li>
+    </ul>
+    <p>
+      Responsável pelo tratamento dos dados: <%= site.responsavel %> — <%= site.cnpj %>.
+      Encarregado (DPO): <%= site.encarregado %>.
+    </p>
+    <p>
+      Esta é uma manifestação de cidadãos. Não representa nem é patrocinada por
+      nenhuma plataforma, órgão público ou tribunal.
+    </p>
+  </div>
+</footer>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>
