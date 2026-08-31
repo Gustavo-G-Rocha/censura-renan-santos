@@ -26,7 +26,7 @@ public/img/censurado.jpg   imagem da capa
 O repositório já vem com a configuração pronta:
 
 ```
-railway.json    builder Nixpacks, start `npm start`, healthcheck em /healthz
+railway.json    builder Nixpacks, migração automática, healthcheck em /healthz
 nixpacks.toml   Node 22 e `npm ci --omit=dev`
 .nvmrc          versão do Node para rodar local
 package-lock.json  build reprodutível (o `npm ci` depende dele)
@@ -39,11 +39,19 @@ package-lock.json  build reprodutível (o `npm ci` depende dele)
 3. Em **Variables**, preencha o que está no `.env.example` — principalmente
    `HASH_PEPPER` (`openssl rand -hex 32`), `META_ASSINATURAS`, `SITE_URL`,
    `RESPONSAVEL`, `RESPONSAVEL_DOC` e `DPO_EMAIL`. `PORT` o Railway injeta sozinho.
-4. Rode a migração uma vez: `railway run npm run db:migrate`.
-5. **Settings → Networking → Generate Domain** para expor o site.
+4. **Settings → Networking → Generate Domain** para expor o site.
+
+A migração roda sozinha: o `preDeployCommand` do `railway.json` executa
+`npm run db:migrate` antes de cada deploy subir. O `db/schema.sql` é todo
+`CREATE ... IF NOT EXISTS`, então rodar de novo não apaga nem duplica nada — e
+se a migração falhar, o deploy é abortado e a versão anterior continua no ar.
 
 O deploy só é marcado como saudável depois que `/healthz` responde, então uma
-subida quebrada não derruba a versão que está no ar.
+subida quebrada também não derruba o que já está publicado.
+
+> Se preferir rodar à mão em vez do automático: `railway run npm run db:migrate`
+> pelo CLI, ou cole o conteúdo de `db/schema.sql` na aba **Data** do PostgreSQL
+> no painel do Railway.
 
 Local: `cp .env.example .env`, exporte as variáveis e `npm run dev`.
 
