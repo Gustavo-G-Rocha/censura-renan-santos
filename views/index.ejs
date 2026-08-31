@@ -143,21 +143,6 @@
     </div>
   </section>
 
-  <section class="secao recentes">
-    <div class="envelope">
-      <h2>Quem acabou de assinar</h2>
-      <ul id="lista-recentes">
-        <% if (!recentes.length) { %>
-          <li class="vazio">Ninguém assinou ainda. A primeira assinatura pode ser a sua.</li>
-        <% } else { %>
-          <% recentes.forEach((a) => { %>
-            <li><span><%= a.nome %></span><span><%= a.local %></span></li>
-          <% }) %>
-        <% } %>
-      </ul>
-    </div>
-  </section>
-
 </main>
 
 <footer class="rodape">

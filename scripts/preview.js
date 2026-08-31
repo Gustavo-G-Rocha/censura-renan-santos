@@ -10,20 +10,10 @@ const raiz = path.dirname(fileURLToPath(import.meta.url)) + '/..';
 
 const ufs = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
 
-const recentes = [
-  { nome: 'Gustavo R.', local: 'Curitiba — PR' },
-  { nome: 'Marina S.', local: 'Belo Horizonte — MG' },
-  { nome: 'Ana Paula F.', local: 'Recife — PE' },
-  { nome: 'Ricardo M.', local: 'Porto Alegre — RS' },
-  { nome: 'Juliana C.', local: 'São Paulo — SP' },
-  { nome: 'Felipe A.', local: 'Goiânia — GO' },
-  { nome: 'Beatriz L.', local: 'Manaus — AM' },
-  { nome: 'Otávio N.', local: 'Florianópolis — SC' }
-];
 
 await fs.mkdir(raiz + '/demo', { recursive: true });
 
-const index = await ejs.renderFile(raiz + '/views/index.ejs', { site, total: 21473, recentes, ufs, demo: true });
+const index = await ejs.renderFile(raiz + '/views/index.ejs', { site, total: 21473, ufs, demo: true });
 const privacidade = await ejs.renderFile(raiz + '/views/privacidade.ejs', { site });
 const politica = await ejs.renderFile(raiz + '/views/politica.ejs', { site });
 

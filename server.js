@@ -151,8 +151,8 @@ app.addHook('onSend', async (_req, reply) => {
 });
 
 app.get('/', async (_req, reply) => {
-  const [total, recentes] = await Promise.all([contarAssinaturas(), assinaturasRecentes()]);
-  return reply.view('index.ejs', { site: SITE, total, recentes, ufs: UFS });
+  const total = await contarAssinaturas();
+  return reply.view('index.ejs', { site: SITE, total, ufs: UFS });
 });
 
 app.get('/politica', async (_req, reply) => reply.view('politica.ejs', { site: SITE }));

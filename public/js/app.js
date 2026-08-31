@@ -222,27 +222,6 @@ function concluir(primeiroNome, total) {
   recibo.scrollIntoView({ block: 'center', behavior: semMovimento ? 'auto' : 'smooth' });
   recibo.setAttribute('tabindex', '-1');
   recibo.focus({ preventScroll: true });
-  atualizarRecentes();
-}
-
-/* ---------- lista de assinaturas recentes ---------- */
-
-async function atualizarRecentes() {
-  try {
-    const r = await fetch('/api/recentes');
-    if (!r.ok) return;
-    const { assinaturas } = await r.json();
-    const lista = document.getElementById('lista-recentes');
-    if (!assinaturas.length) return;
-    lista.innerHTML = assinaturas
-      .map((a) => `<li><span>${escapar(a.nome)}</span><span>${escapar(a.local)}</span></li>`)
-      .join('');
-  } catch { /* silencioso */ }
-}
-
-function escapar(s) {
-  return String(s).replace(/[&<>"']/g, (c) =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 /* ---------- início ---------- */

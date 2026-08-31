@@ -419,25 +419,6 @@ a:hover { color: var(--vermelho); }
 .recibo__acoes a.secundario { background: transparent; color: #000; border: 1.5px solid #100f0e; }
 
 /* --------------------------------------------------------------------------
-   Assinaturas recentes
-   -------------------------------------------------------------------------- */
-
-.recentes ul { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
-
-.recentes li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .7rem 0;
-  border-bottom: 1px solid #232120;
-  font-size: .9375rem;
-}
-
-.recentes li span:last-child { color: var(--cinza); text-align: right; }
-
-.recentes .vazio { color: var(--cinza); }
-
-/* --------------------------------------------------------------------------
    Rodapé
    -------------------------------------------------------------------------- */
 
