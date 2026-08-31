@@ -293,14 +293,6 @@ a:hover { color: var(--vermelho); }
 
 .assinar__apoio { max-width: 32ch; color: #3a3733; }
 
-.assinar__nota {
-  margin-top: 1.5rem;
-  border-left: 3px solid var(--vermelho);
-  padding-left: 1rem;
-  font-size: .9375rem;
-  color: #3a3733;
-}
-
 .formulario { display: grid; gap: 1.1rem; }
 
 .campo { display: grid; gap: .35rem; }

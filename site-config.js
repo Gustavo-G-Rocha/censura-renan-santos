@@ -3,7 +3,7 @@
 
 export const POLITICA_VERSAO = '2026-08-31';
 
-export const META = Number(process.env.META_ASSINATURAS || 50000);
+export const META = Number(process.env.META_ASSINATURAS || 14000);
 
 export const SITE = {
   titulo: 'Contra a Censura',
