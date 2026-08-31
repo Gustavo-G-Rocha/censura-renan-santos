@@ -91,8 +91,9 @@ protege se alguém questionar o conteúdo.
   `public/js/app.js`.
 - **Prova de consentimento**: IP, user-agent, data/hora e a versão da política
   aceita ficam gravados junto da assinatura.
-- **Telefone nunca aparece em público**. A lista mostra só primeiro nome,
-  inicial do sobrenome e cidade/UF.
+- **Nenhum dado de assinante é publicado**. O site mostra só o total. Não há
+  lista na página nem rota que devolva assinantes; os nomes existem para o
+  documento entregue às autoridades.
 - **Deduplicação por hash** (`SHA-256(telefone + HASH_PEPPER)`) com índice
   único: o mesmo celular não assina duas vezes.
 - **Direitos do titular**: `POST /api/solicitacoes` registra pedidos de acesso,
@@ -106,7 +107,6 @@ protege se alguém questionar o conteúdo.
 | Método | Rota | Retorno |
 |---|---|---|
 | `GET` | `/api/contador` | `{ total, meta, percentual }` |
-| `GET` | `/api/recentes` | últimas 12 assinaturas já anonimizadas para exibição |
 | `POST` | `/api/assinaturas` | `201` com `{ ok, total, primeiroNome }`; `422` erros; `409` telefone repetido |
 | `POST` | `/api/solicitacoes` | registra pedido do titular (LGPD art. 18) |
 | `GET` | `/healthz` | health check do Railway |

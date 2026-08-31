@@ -97,27 +97,6 @@ async function contarAssinaturas() {
   return cacheTotal.valor;
 }
 
-async function assinaturasRecentes(limite = 12) {
-  const { rows } = await pool.query(
-    `SELECT nome, cidade, uf, criado_em
-       FROM assinaturas
-      WHERE anonimizado_em IS NULL
-      ORDER BY criado_em DESC
-      LIMIT $1`,
-    [limite]
-  );
-  // Publicamos só primeiro nome + inicial do sobrenome + cidade/UF
-  return rows.map((r) => {
-    const partes = r.nome.split(' ');
-    const sobrenome = partes.length > 1 ? ` ${partes[partes.length - 1][0]}.` : '';
-    return {
-      nome: partes[0] + sobrenome,
-      local: `${r.cidade} — ${r.uf}`,
-      quando: r.criado_em
-    };
-  });
-}
-
 /* ------------------------------------------------------------------ */
 /* App                                                                 */
 /* ------------------------------------------------------------------ */
@@ -163,8 +142,6 @@ app.get('/api/contador', async () => {
   const total = await contarAssinaturas();
   return { total, meta: META, percentual: Math.min(100, (total / META) * 100) };
 });
-
-app.get('/api/recentes', async () => ({ assinaturas: await assinaturasRecentes() }));
 
 app.post('/api/assinaturas', {
   config: { rateLimit: { max: 5, timeWindow: '10 minutes' } }
