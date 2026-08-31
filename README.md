@@ -36,9 +36,11 @@ package-lock.json  build reprodutível (o `npm ci` depende dele)
    (ou `railway init` + `railway up` pelo CLI).
 2. **+ New → Database → PostgreSQL** no mesmo projeto. Ele injeta `DATABASE_URL`
    automaticamente no serviço da aplicação.
-3. Em **Variables**, preencha o que está no `.env.example` — principalmente
-   `HASH_PEPPER` (`openssl rand -hex 32`), `META_ASSINATURAS`, `SITE_URL`,
-   `RESPONSAVEL`, `RESPONSAVEL_DOC` e `DPO_EMAIL`. `PORT` o Railway injeta sozinho.
+3. Em **Variables**, só `HASH_PEPPER` (`openssl rand -hex 32`) e `SITE_URL`.
+   `DATABASE_URL` e `PORT` o Railway injeta sozinho. Responsável, CNPJ, e-mail
+   de contato e meta ficam fixos em `site-config.js` — não são variáveis de
+   ambiente, para um `.env` copiado inteiro não sobrepor a identificação da
+   campanha no ar.
 4. **Settings → Networking → Generate Domain** para expor o site.
 
 Não existe passo de migração manual: o próprio `server.js` aplica o
@@ -69,7 +71,8 @@ Local: `cp .env.example .env`, exporte as variáveis e `npm run dev`.
 |---|---|
 | `views/index.ejs` | O parágrafo marcado com `[Descreva aqui o caso.]` — fatos, datas, decisão e fonte |
 | `views/index.ejs` | A lista de pedidos, se quiser endereçar a um órgão específico |
-| Variáveis de ambiente | Nome e documento do responsável, e-mail do DPO, meta e domínio |
+| `site-config.js` | Nome e documento do responsável, e-mail de contato, meta |
+| Variáveis de ambiente | `SITE_URL` e `HASH_PEPPER` |
 | `views/privacidade.ejs` | Prazos de guarda, caso o seu cronograma seja outro |
 
 O parágrafo dos fatos é o mais importante. Abaixo-assinado com data, número de
